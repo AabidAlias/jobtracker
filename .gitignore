@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+!.env.example
+
+.env
+.env.local
+.env.production
+.env*.local
+node_modules
+.next
