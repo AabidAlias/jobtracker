@@ -34,6 +34,8 @@ export default function Home() {
   const [apps, setApps] = useState(null), [files, setFiles] = useState([]), [auth, setAuth] = useState(false);
   const [edit, setEdit] = useState(null), [board, setBoard] = useState(false), [q, setQ] = useState(""), [status, setStatus] = useState(""), [error, setError] = useState("");
   const [parserOpen, setParserOpen] = useState(false), [postingText, setPostingText] = useState(""), [extracting, setExtracting] = useState(false), [aiReview, setAiReview] = useState(false);
+  const [authBusy, setAuthBusy] = useState(false), [authMode, setAuthMode] = useState("login");
+  const authLock = useRef(false);
   const [fileLabel, setFileLabel] = useState(""), [fileCategory, setFileCategory] = useState(""), [fileKind, setFileKind] = useState("resume");
   const fileInput = useRef(null);
 
@@ -59,10 +61,19 @@ export default function Home() {
         <span className="eyebrow">Your next chapter starts here</span>
         <h2>Welcome to Job Memory</h2>
         <p>Sign in to continue, or create an account to start organizing your search.</p>
-        <form onSubmit={(e) => { e.preventDefault(); const body = { ...Object.fromEntries(new FormData(e.target)), mode: e.nativeEvent.submitter.value }; run(async () => { await api("auth", "POST", body); await load(); }); }}>
+        <form onSubmit={async (e) => {
+          e.preventDefault();
+          if (authLock.current) return;
+          authLock.current = true;
+          const mode = e.nativeEvent.submitter?.value || "login";
+          setAuthMode(mode); setAuthBusy(true);
+          const body = { ...Object.fromEntries(new FormData(e.currentTarget)), mode };
+          try { await run(async () => { await api("auth", "POST", body); await load(); }); }
+          finally { authLock.current = false; setAuthBusy(false); }
+        }}>
           <input name="email" type="email" placeholder="Email" autoComplete="email" required />
           <input name="password" type="password" placeholder="Password (8+ characters)" autoComplete="current-password" minLength={8} required />
-          <div className="row"><button value="login">Sign in</button><button value="register">Create account</button></div>
+          <div className="row"><button type="submit" value="login" disabled={authBusy}>{authBusy && authMode === "login" ? "Signing in…" : "Sign in"}</button><button type="submit" value="register" disabled={authBusy}>{authBusy && authMode === "register" ? "Creating account…" : "Create account"}</button></div>
         </form>
         <p className="landing-error" role="alert">{error}</p>
       </section>
