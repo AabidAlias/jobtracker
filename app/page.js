@@ -145,7 +145,6 @@ export default function Home() {
       <button onClick={() => setBoard(!board)}>{board ? "Table view" : "Board view"}</button>
       <input placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />
       <select value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
-      <button onClick={() => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; }}>Switch theme</button>
       <button onClick={() => run(async () => { await api("auth", "DELETE"); setApps(null); setEdit(null); setAuth(true); })}>Sign out</button>
     </div>
     <p role="alert">{error}</p>
