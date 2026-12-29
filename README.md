@@ -18,7 +18,7 @@ Job Memory is a private workspace for organizing a job search. Keep job postings
 
 Users create an account with an email and password. Passwords are hashed before they are stored. Sign-in sessions last 30 days.
 
-Applications and uploaded files are scoped to the signed-in account. The server checks file ownership when attaching a resume or job description, so one account cannot attach another account’s files. The admin page at `/admin` only shows the total number of accounts and requires `ADMIN_PASSWORD`.
+Applications and uploaded files are scoped to the signed-in account. The server checks file ownership when attaching a resume or job description, so one account cannot attach another account’s files.
 
 There is no hard-coded user limit. The number of users and stored files the app can support depends on its hosting resources and MongoDB plan.
 
@@ -35,7 +35,6 @@ Create a `.env.local` file in the project root:
 ```env
 MONGODB_URI=mongodb://127.0.0.1:27017/jobmemory
 JWT_SECRET=replace-with-a-random-secret-at-least-32-characters-long
-ADMIN_PASSWORD=choose-a-private-admin-password
 GEMINI_API_KEY=your-gemini-api-key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
@@ -71,7 +70,6 @@ npm start
 | --- | --- |
 | `/` | Public landing page, sign-in, and application dashboard |
 | `/submitted` | Applications with a status beyond Interested, with resume links and expanded details |
-| `/admin` | Password-protected total account count |
 
 ## Current limitations
 
