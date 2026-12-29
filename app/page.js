@@ -47,12 +47,37 @@ export default function Home() {
   }
   useEffect(() => { run(load); }, []);
 
-  if (auth) return <main><h1>Job Memory</h1>
-    <form className="row" onSubmit={(e) => { e.preventDefault(); const body = { ...Object.fromEntries(new FormData(e.target)), mode: e.nativeEvent.submitter.value }; run(async () => { await api("auth", "POST", body); await load(); }); }}>
-      <input name="email" type="email" placeholder="Email" required />
-      <input name="password" type="password" placeholder="Password (8+ characters)" minLength={8} required />
-      <button value="login">Sign in</button><button value="register">Create account</button>
-    </form><p role="alert">{error}</p></main>;
+  if (auth) return <main className="landing-page">
+    <section className="landing-hero">
+      <div className="landing-copy">
+        <span className="eyebrow">A clearer way to move your career forward</span>
+        <h1>Every application is a step toward <em>what’s next.</em></h1>
+        <p className="landing-lede">Keep your job search focused. Job Memory brings your applications, job details, resumes, referrals, and interview plans together in one private workspace.</p>
+        <p className="landing-motivation">Keep showing up. Keep learning. The right opportunity starts with the next step.</p>
+      </div>
+      <section className="landing-auth">
+        <span className="eyebrow">Your next chapter starts here</span>
+        <h2>Welcome to Job Memory</h2>
+        <p>Sign in to continue, or create an account to start organizing your search.</p>
+        <form onSubmit={(e) => { e.preventDefault(); const body = { ...Object.fromEntries(new FormData(e.target)), mode: e.nativeEvent.submitter.value }; run(async () => { await api("auth", "POST", body); await load(); }); }}>
+          <input name="email" type="email" placeholder="Email" autoComplete="email" required />
+          <input name="password" type="password" placeholder="Password (8+ characters)" autoComplete="current-password" minLength={8} required />
+          <div className="row"><button value="login">Sign in</button><button value="register">Create account</button></div>
+        </form>
+        <p className="landing-error" role="alert">{error}</p>
+      </section>
+    </section>
+    <section className="landing-info">
+      <span className="eyebrow">A little more clarity, one application at a time</span>
+      <h2>Keep the details in one place.</h2>
+      <div className="feature-grid">
+        <article><h3>See your progress</h3><p>Track each role from interested to applied, interview, and final decision.</p></article>
+        <article><h3>Keep the right files close</h3><p>Attach the resume and job description that belong to each application.</p></article>
+        <article><h3>Turn a posting into a draft</h3><p>Paste a job posting and review the extracted details before saving.</p></article>
+        <article><h3>Prepare for what’s next</h3><p>Keep referrals, interview notes, deadlines, and follow-ups with the role.</p></article>
+      </div>
+    </section>
+  </main>;
   if (!apps) return <main>{error || "Loading…"}</main>;
 
   const shown = apps.filter((a) => (!status || a.status === status) && JSON.stringify(a).toLowerCase().includes(q.toLowerCase()));
